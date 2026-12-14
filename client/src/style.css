@@ -1,0 +1,81 @@
+:root {
+    --base_1: #222831;
+    --base_2: #393E46;
+    --accent_1: #948979;
+    --accent_2: #DFD0B8; 
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: var(--base_1);
+    color: #e8e8ee;
+    font-family: system-ui, sans-serif;
+}
+
+/* Chat window */
+#chatbox {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    width: 400px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background-color: rgb(57 62 70 / 45%);
+    border-radius: 16px;
+}
+
+#messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+/* Input bar */
+.message-form {
+    display: flex;
+    gap: 8px;
+    padding: 4px 4px 4px 16px;
+    background: var(--base_1);
+    border-radius: 999px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.message-form:focus-within {
+    border-color: var(--accent_1);
+    box-shadow: 0 0 0 3px rgb(148 137 121 / 25%);
+}
+
+#message-field {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: inherit;
+    font: inherit;
+}
+
+#message-send {
+    padding: 8px 16px;
+    background: var(--accent_1);
+    border: 0;
+    border-radius: 999px;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#message-send:hover {
+    background: var(--accent_2);
+    color: var(--base_1);
+}
