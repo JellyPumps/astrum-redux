@@ -2,11 +2,15 @@
     --base_1: #222831;
     --base_2: #393E46;
     --accent_1: #948979;
-    --accent_2: #DFD0B8; 
+    --accent_2: #DFD0B8;
 }
 
 *, *::before, *::after {
     box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
@@ -18,7 +22,64 @@ body {
     font-family: system-ui, sans-serif;
 }
 
-/* Chat window */
+/* Components */
+.pill-form {
+    display: flex;
+    gap: 8px;
+    padding: 4px 4px 4px 16px;
+    background: var(--base_1);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pill-form:focus-within {
+    border-color: var(--accent_1);
+    box-shadow: 0 0 0 3px rgb(148 137 121 / 25%);
+}
+
+.pill-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: inherit;
+    font: inherit;
+}
+
+.pill-button {
+    padding: 8px 16px;
+    background: var(--accent_1);
+    border: 0;
+    border-radius: 999px;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pill-button:hover {
+    background: var(--accent_2);
+    color: var(--base_1);
+}
+
+/* Chat layout */
+#login {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: radial-gradient(circle at 50% 35%, var(--base_2), var(--base_1) 70%);
+}
+
+#login .login-form {
+    width: min(400px, 100%);
+    padding: 8px 8px 8px 20px;
+    background: var(--base_2);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
 #chatbox {
     position: fixed;
     left: 16px;
@@ -38,44 +99,4 @@ body {
     min-height: 0;
     overflow-y: auto;
     overflow-wrap: anywhere;
-}
-
-/* Input bar */
-.message-form {
-    display: flex;
-    gap: 8px;
-    padding: 4px 4px 4px 16px;
-    background: var(--base_1);
-    border-radius: 999px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.message-form:focus-within {
-    border-color: var(--accent_1);
-    box-shadow: 0 0 0 3px rgb(148 137 121 / 25%);
-}
-
-#message-field {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: 0;
-    outline: none;
-    color: inherit;
-    font: inherit;
-}
-
-#message-send {
-    padding: 8px 16px;
-    background: var(--accent_1);
-    border: 0;
-    border-radius: 999px;
-    color: white;
-    font: inherit;
-    cursor: pointer;
-}
-
-#message-send:hover {
-    background: var(--accent_2);
-    color: var(--base_1);
 }
