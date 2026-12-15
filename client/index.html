@@ -9,11 +9,22 @@
   </head>
   <body>
     <div id="app">
-      <div id="login">
-        <form action="" class="login-form pill-form">
-          <input class="pill-input" type="text" id="username" placeholder="Enter a username..." autocomplete="off" maxlength="20" required autofocus>
-          <button class="pill-button" id="login-send" type="submit">Login</button>
-        </form>
+      <div id="setup">
+        <div class="setup-div">
+          <h1 id="title">Astrum Redux</h1>
+          <button class="pill-button" id="join-campaign">Join Campaign</button>
+          <button id="create-campaign" class="pill-button">Create Campaign</button>
+        </div>
+      </div>
+      <div id="joining-campaign" hidden>
+        <div class="pill-form">
+          <!-- List of available campaigns on instance (will implement later) -->
+        </div>
+      </div>
+      <div id="creating-campaign" hidden>
+        <div class="pill-form">
+          <!-- Name, Tag(s), Password (optional) -->
+        </div>
       </div>
       <div id="chatbox" hidden>
         <div id="messages"></div>
@@ -24,6 +35,8 @@
         </form>
       </div>
     </div>
+
+    <audio id="click-audio" src="public/ui-click.mp3"></audio>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

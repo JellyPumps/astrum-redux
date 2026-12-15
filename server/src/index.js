@@ -26,22 +26,17 @@ const io = new Server(express_server, {
 io.on('connection', socket => {
     console.log(`User ${socket.id} connected`)
 
-    let username = "";
-
-    socket.on('login', data => {
-        username = String(data ?? '').trim().slice(0, 20);
-        if (!username) return;
-
-        console.log(`${username} logged in`)
-        socket.broadcast.emit('message', `User ${username} connected`)
-    })
-
     socket.on('message', data => {
-        if (!username) return;
-
-        const user_message = `${username}: ${data}`;
-        console.log(user_message);
-        io.emit('message', user_message);
+        console.log(data);
+        io.emit('message', data);
     })
+
+    socket.on('disconnect', () => {
+        console.log(`User ${socket.id} disconnected`);
+    });
+
+    socket.on('activity', () => {
+        socket.broadcast.emit('activity');
+    });
 })
 

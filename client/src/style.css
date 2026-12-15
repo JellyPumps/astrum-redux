@@ -19,7 +19,7 @@ body {
     overflow: hidden;
     background-color: var(--base_1);
     color: #e8e8ee;
-    font-family: system-ui, sans-serif;
+    font-family: 'Unbounded Variable', system-ui, sans-serif;
 }
 
 /* Components */
@@ -63,23 +63,41 @@ body {
     color: var(--base_1);
 }
 
-/* Chat layout */
-#login {
+/* Setup */
+#setup {
     position: fixed;
     inset: 0;
     display: grid;
     place-items: center;
     padding: 16px;
-    background: radial-gradient(circle at 50% 35%, var(--base_2), var(--base_1) 70%);
+    background: var(--base_1);
 }
 
-#login .login-form {
+#setup .setup-div {
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
     width: min(400px, 100%);
-    padding: 8px 8px 8px 20px;
+    height: min(400px, 100%);
+    border-radius: 20px;
+    padding: 8px;
     background: var(--base_2);
+    align-items: stretch;
+    justify-content: center;
     box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
 }
 
+#setup #title {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
+
+#setup .setup-div .pill-button {
+    width: 100%;
+}
+
+/* Chat layout */
 #chatbox {
     position: fixed;
     left: 16px;
