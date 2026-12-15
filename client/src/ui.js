@@ -9,9 +9,12 @@ export const activity            = document.querySelector('.activity');
 export const message_form        = document.querySelector('.message-form');
 export const messages            = document.getElementById('messages');
 
+const setup_screens = [setup, joining_campaign, creating_campaign];
+
 export function show_screen(screen) {
-    setup.hidden = true;
-    screen.hidden = false;
+    for (const s of setup_screens) {
+        s.hidden = s !== screen;
+    }
 }
 
 export function append_message(text) {

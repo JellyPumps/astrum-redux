@@ -22,8 +22,38 @@
         </div>
       </div>
       <div id="creating-campaign" hidden>
-        <div class="pill-form">
-          <!-- Name, Tag(s), Password (optional) -->
+        <div class="campaign-card">
+          <h1 class="campaign-title">Create Campaign</h1>
+          <form id="create-campaign-form" class="campaign-form" novalidate>
+            <div class="form-field">
+              <label for="campaign-name">Campaign Name <span class="required">*</span></label>
+              <div class="pill-form field-shell">
+                <input class="pill-input" id="campaign-name" name="campaign-name" type="text" placeholder="The Shattered Crown" maxlength="60" autocomplete="off" required>
+              </div>
+              <p class="field-error" id="campaign-name-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="campaign-tags">Tags</label>
+              <div class="pill-form field-shell tag-field">
+                <ul class="tag-list" id="campaign-tag-list" aria-label="Campaign tags"></ul>
+                <input class="pill-input" id="campaign-tags" name="campaign-tags" type="text" placeholder="Add a tag..." maxlength="20" autocomplete="off">
+              </div>
+              <p class="field-hint">Press Enter or comma to add a tag (up to 8).</p>
+              <p class="field-error" id="campaign-tags-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="campaign-password">Password <span class="optional">(optional)</span></label>
+              <div class="pill-form field-shell password-field">
+                <input class="pill-input" id="campaign-password" name="campaign-password" type="password" placeholder="Leave blank for a publically available campaign" maxlength="64" autocomplete="new-password">
+                <button class="pill-button password-toggle" id="toggle-campaign-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <p class="form-message" id="create-campaign-message" role="status" aria-live="polite" hidden></p>
+            <div class="form-actions">
+              <button class="pill-button pill-button-secondary" id="back-from-create-campaign" type="button">Back</button>
+              <button class="pill-button" id="create-campaign-submit" type="submit">Create Campaign</button>
+            </div>
+          </form>
         </div>
       </div>
       <div id="chatbox" hidden>

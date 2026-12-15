@@ -1,6 +1,8 @@
 import '@fontsource-variable/unbounded';
 import { socket } from './socket.js';
+import { init_create_campaign } from './create-campaign.js';
 import {
+    setup,
     join_campaign_btn,
     create_campaign_btn,
     joining_campaign,
@@ -32,8 +34,19 @@ join_campaign_btn.addEventListener('click', () => {
     show_screen(joining_campaign);
 });
 
+const create_campaign = init_create_campaign({
+    on_back: () => {
+        show_screen(setup);
+        create_campaign_btn.focus();
+    },
+    on_submit: (campaign) => {
+        socket.emit('create-campaign', campaign);
+    },
+});
+
 create_campaign_btn.addEventListener('click', () => {
     show_screen(creating_campaign);
+    create_campaign.focus();
 });
 
 message_form.addEventListener('submit', send_message);

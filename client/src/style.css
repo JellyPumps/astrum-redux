@@ -97,6 +97,219 @@ body {
     width: 100%;
 }
 
+/* Create campaign */
+#creating-campaign {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--base_1);
+}
+
+.campaign-card {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 28px;
+    background: var(--base_2);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.campaign-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    text-align: center;
+}
+
+.campaign-subtitle {
+    margin: 0 0 24px;
+    color: var(--accent_2);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    text-align: center;
+    opacity: 0.75;
+}
+
+.campaign-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    color: var(--accent_2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.required {
+    color: var(--accent_1);
+}
+
+.optional {
+    color: var(--accent_1);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.field-shell {
+    align-items: center;
+}
+
+.field-shell > .pill-input {
+    min-height: 36px;
+    font-size: 0.8rem;
+}
+
+.field-shell > .pill-input::placeholder {
+    color: rgb(232 232 238 / 40%);
+}
+
+.field-shell.invalid {
+    border-color: #e28383;
+    box-shadow: 0 0 0 3px rgb(226 131 131 / 20%);
+}
+
+.tag-field {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-list:empty {
+    display: none;
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px 5px 10px;
+    background: var(--accent_1);
+    border-radius: 999px;
+    color: white;
+    font-size: 0.65rem;
+    line-height: 1;
+}
+
+.tag-remove {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    background: rgb(34 40 49 / 35%);
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tag-remove:hover {
+    background: var(--base_1);
+    color: var(--accent_2);
+}
+
+.tag-field .pill-input {
+    flex: 1 1 120px;
+    min-height: 28px;
+    font-size: 0.75rem;
+}
+
+.password-field .pill-button {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 0.65rem;
+}
+
+.field-hint,
+.field-error {
+    margin: 0;
+    font-size: 0.62rem;
+    line-height: 1.5;
+}
+
+.field-hint {
+    color: rgb(232 232 238 / 50%);
+}
+
+.field-error {
+    color: #f0a0a0;
+}
+
+.form-message {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.form-message[data-type="success"] {
+    background: rgb(148 204 161 / 15%);
+    border: 1px solid rgb(148 204 161 / 45%);
+    color: #c9efd1;
+}
+
+.form-message[data-type="error"] {
+    background: rgb(226 131 131 / 15%);
+    border: 1px solid rgb(226 131 131 / 45%);
+    color: #f0a0a0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.form-actions .pill-button {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 0.75rem;
+}
+
+.pill-button-secondary {
+    background: transparent;
+    border: 1px solid var(--accent_1);
+    color: var(--accent_2);
+}
+
+.pill-button-secondary:hover {
+    background: var(--base_1);
+    color: var(--accent_2);
+}
+
+.pill-button:focus-visible {
+    outline: 2px solid var(--accent_2);
+    outline-offset: 2px;
+}
+
 /* Chat layout */
 #chatbox {
     position: fixed;
