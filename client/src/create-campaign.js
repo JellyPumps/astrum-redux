@@ -1,7 +1,7 @@
 const MAX_TAGS = 8;
 const MAX_TAG_LENGTH = 20;
 
-export function init_create_campaign({ on_back, on_submit }) {
+export function init_create_campaign({ on_back, on_submit, on_created }) {
     const form                 = document.getElementById('create-campaign-form');
     const name_input           = document.getElementById('campaign-name');
     const name_error           = document.getElementById('campaign-name-error');
@@ -12,8 +12,10 @@ export function init_create_campaign({ on_back, on_submit }) {
     const password_toggle      = document.getElementById('toggle-campaign-password');
     const message              = document.getElementById('create-campaign-message');
     const back_btn             = document.getElementById('back-from-create-campaign');
+    const submit_btn           = document.getElementById('create-campaign-submit');
 
     let tags = [];
+    let submitting = false;
 
     function show_field_error(input, error_el, text) {
         error_el.textContent = text;
@@ -106,6 +108,13 @@ export function init_create_campaign({ on_back, on_submit }) {
         password_toggle.setAttribute('aria-pressed', String(visible));
     }
 
+    function set_submitting(value) {
+        submitting = value;
+        submit_btn.disabled = value;
+        submit_btn.textContent = value ? 'Creating...' : 'Create Campaign';
+        back_btn.disabled = value;
+    }
+
     function reset({ keep_message = false } = {}) {
         form.reset();
         tags = [];
@@ -113,6 +122,7 @@ export function init_create_campaign({ on_back, on_submit }) {
         clear_field_error(name_input, name_error);
         clear_field_error(tag_input, tags_error);
         set_password_visible(false);
+        set_submitting(false);
         if (!keep_message) hide_message();
     }
 
@@ -168,11 +178,13 @@ export function init_create_campaign({ on_back, on_submit }) {
     });
 
     back_btn.addEventListener('click', () => {
+        if (submitting) return;
         if (on_back) on_back();
     });
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (submitting) return;
 
         if (!commit_tag_input()) {
             tag_input.focus();
@@ -196,11 +208,32 @@ export function init_create_campaign({ on_back, on_submit }) {
             password: password_input.value || null,
         };
 
-        if (on_submit) on_submit(campaign);
+        if (!on_submit) {
+            reset({ keep_message: true });
+            show_message(`Campaign "${name}" created!`, 'success');
+            return;
+        }
 
-        reset({ keep_message: true });
-        show_message(`Campaign "${name}" created!`, 'success');
-        name_input.focus();
+        set_submitting(true);
+        hide_message();
+
+        Promise.resolve()
+            .then(() => on_submit(campaign))
+            .then((response) => {
+                set_submitting(false);
+
+                if (!response || !response.ok) {
+                    show_message(response?.error || 'Could not create campaign.', 'error');
+                    return;
+                }
+
+                reset();
+                if (on_created) on_created(response.campaign);
+            })
+            .catch(() => {
+                set_submitting(false);
+                show_message('Could not create campaign. Please try again.', 'error');
+            });
     });
 
     render_tags();

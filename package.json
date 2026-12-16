@@ -9,5 +9,5 @@
   "keywords": [],
   "type": "commonjs",
   "private": true,
-  "workspaces": ["client", "server", "shared"]
+  "workspaces": ["client", "server"]
 }

@@ -12,7 +12,6 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
-    "@astrum/shared": "^1.0.0",
     "@fontsource-variable/unbounded": "^5.3.1",
     "socket.io-client": "^4.8.4"
   }

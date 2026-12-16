@@ -97,7 +97,8 @@ body {
     width: 100%;
 }
 
-/* Create campaign */
+/* Join and create campaign */
+#joining-campaign,
 #creating-campaign {
     position: fixed;
     inset: 0;
@@ -118,19 +119,17 @@ body {
     box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
 }
 
-.campaign-title {
-    margin: 0 0 8px;
-    font-size: clamp(1.25rem, 3vw, 1.65rem);
-    text-align: center;
+.joining-card {
+    width: min(640px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.campaign-subtitle {
-    margin: 0 0 24px;
-    color: var(--accent_2);
-    font-size: 0.72rem;
-    line-height: 1.6;
+.campaign-title {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
     text-align: center;
-    opacity: 0.75;
 }
 
 .campaign-form {
@@ -149,8 +148,6 @@ body {
     color: var(--accent_2);
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 .required {
@@ -246,19 +243,11 @@ body {
     font-size: 0.65rem;
 }
 
-.field-hint,
 .field-error {
     margin: 0;
+    color: #f0a0a0;
     font-size: 0.62rem;
     line-height: 1.5;
-}
-
-.field-hint {
-    color: rgb(232 232 238 / 50%);
-}
-
-.field-error {
-    color: #f0a0a0;
 }
 
 .form-message {
@@ -308,6 +297,325 @@ body {
 .pill-button:focus-visible {
     outline: 2px solid var(--accent_2);
     outline-offset: 2px;
+}
+
+/* Campaign list */
+.campaign-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.campaign-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgb(34 40 49 / 55%);
+    border: 1px solid rgb(148 137 121 / 18%);
+    border-radius: 14px;
+}
+
+.campaign-list-info {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campaign-list-name {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.campaign-list-rules {
+    margin: 0;
+    color: var(--accent_2);
+    font-size: 0.65rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.campaign-list-side {
+    flex: 0 0 auto;
+}
+
+.campaign-join-btn {
+    padding: 8px 14px;
+    font-size: 0.65rem;
+}
+
+.campaign-password-form {
+    display: flex;
+    flex: 1 0 100%;
+    gap: 8px;
+    align-items: center;
+}
+
+.campaign-password-form .pill-form {
+    flex: 1;
+}
+
+.campaign-password-form .pill-button {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.65rem;
+}
+
+/* Campaign workspace */
+#campaign-page {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+    background: var(--base_1);
+    overflow-y: auto;
+}
+
+.campaign-page-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: min(820px, 100%);
+    margin: auto;
+    padding: 28px;
+    background: var(--base_2);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.campaign-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.campaign-page-heading {
+    min-width: 0;
+}
+
+.campaign-page-title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.campaign-page-title {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.campaign-status {
+    color: var(--accent_1);
+    font-size: 0.65rem;
+}
+
+.campaign-status[data-open="true"] {
+    color: #c9efd1;
+}
+
+.campaign-page-tags {
+    margin-top: 10px;
+}
+
+.campaign-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.campaign-meta-item {
+    min-width: 0;
+    padding: 14px 16px;
+    background: rgb(34 40 49 / 55%);
+    border: 1px solid rgb(148 137 121 / 18%);
+    border-radius: 14px;
+}
+
+.campaign-meta-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent_1);
+    font-size: 0.62rem;
+}
+
+.campaign-rules-value {
+    margin: 0;
+    color: var(--accent_2);
+    font-size: 0.7rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.campaign-invite-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.campaign-invite-code {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    overflow: hidden;
+    background: var(--base_1);
+    border-radius: 8px;
+    color: var(--accent_2);
+    font-family: inherit;
+    font-size: 0.6rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pill-button-small {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 0.6rem;
+}
+
+.campaign-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.campaign-actions .pill-button {
+    flex: 1 1 170px;
+    padding: 11px 14px;
+    font-size: 0.68rem;
+}
+
+.campaign-rules-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: rgb(34 40 49 / 40%);
+    border-radius: 14px;
+}
+
+.campaign-rules-form label {
+    color: var(--accent_2);
+    font-size: 0.66rem;
+    font-weight: 600;
+}
+
+.campaign-rules-form .form-actions {
+    margin-top: 0;
+}
+
+.campaign-rules-form .form-actions .pill-button {
+    padding: 10px 12px;
+    font-size: 0.65rem;
+}
+
+.form-message[data-type="info"] {
+    background: rgb(148 137 121 / 15%);
+    border: 1px solid rgb(148 137 121 / 45%);
+    color: var(--accent_2);
+}
+
+.campaign-maps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.campaign-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.campaign-section-heading h2 {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.campaign-maps-count {
+    color: var(--accent_1);
+    font-size: 0.6rem;
+}
+
+.campaign-map-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.campaign-map-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    background: rgb(34 40 49 / 55%);
+    border: 1px solid rgb(148 137 121 / 18%);
+    border-radius: 14px;
+}
+
+.campaign-map-name {
+    font-size: 0.7rem;
+}
+
+.campaign-empty-state {
+    margin: 0;
+    padding: 16px;
+    border: 1px dashed rgb(148 137 121 / 35%);
+    border-radius: 14px;
+    color: rgb(232 232 238 / 45%);
+    font-size: 0.65rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.campaign-danger-zone {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.pill-button-danger {
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid rgb(226 131 131 / 55%);
+    color: #f0a0a0;
+    font-size: 0.62rem;
+}
+
+.pill-button-danger:hover {
+    background: rgb(226 131 131 / 15%);
+    color: #ffd0d0;
+}
+
+.pill-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.pill-button:disabled:hover {
+    background: var(--accent_1);
+    color: white;
+}
+
+.pill-button-secondary:disabled:hover {
+    background: transparent;
+    color: var(--accent_2);
 }
 
 /* Chat layout */

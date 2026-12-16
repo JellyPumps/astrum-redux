@@ -11,10 +11,15 @@ export const messages            = document.getElementById('messages');
 
 const setup_screens = [setup, joining_campaign, creating_campaign];
 
-export function show_screen(screen) {
+export function hide_setup_screens() {
     for (const s of setup_screens) {
-        s.hidden = s !== screen;
+        s.hidden = true;
     }
+}
+
+export function show_screen(screen) {
+    hide_setup_screens();
+    screen.hidden = false;
 }
 
 export function append_message(text) {

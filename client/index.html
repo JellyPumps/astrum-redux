@@ -17,8 +17,15 @@
         </div>
       </div>
       <div id="joining-campaign" hidden>
-        <div class="pill-form">
-          <!-- List of available campaigns on instance (will implement later) -->
+        <div class="campaign-card joining-card">
+          <h1 class="campaign-title">Join Campaign</h1>
+          <div class="campaign-list" id="campaign-list"></div>
+          <p class="campaign-empty-state" id="campaign-list-empty" hidden>No open campaigns.</p>
+          <p class="form-message" id="join-campaign-message" role="status" aria-live="polite" hidden></p>
+          <div class="form-actions">
+            <button class="pill-button pill-button-secondary" id="back-from-join" type="button">Back</button>
+            <button class="pill-button" id="refresh-campaigns" type="button">Refresh</button>
+          </div>
         </div>
       </div>
       <div id="creating-campaign" hidden>
@@ -28,7 +35,7 @@
             <div class="form-field">
               <label for="campaign-name">Campaign Name <span class="required">*</span></label>
               <div class="pill-form field-shell">
-                <input class="pill-input" id="campaign-name" name="campaign-name" type="text" placeholder="The Shattered Crown" maxlength="60" autocomplete="off" required>
+                <input class="pill-input" id="campaign-name" name="campaign-name" type="text" placeholder="Campaign name" maxlength="60" autocomplete="off" required>
               </div>
               <p class="field-error" id="campaign-name-error" hidden></p>
             </div>
@@ -36,15 +43,14 @@
               <label for="campaign-tags">Tags</label>
               <div class="pill-form field-shell tag-field">
                 <ul class="tag-list" id="campaign-tag-list" aria-label="Campaign tags"></ul>
-                <input class="pill-input" id="campaign-tags" name="campaign-tags" type="text" placeholder="Add a tag..." maxlength="20" autocomplete="off">
+                <input class="pill-input" id="campaign-tags" name="campaign-tags" type="text" placeholder="Tags" maxlength="20" autocomplete="off">
               </div>
-              <p class="field-hint">Press Enter or comma to add a tag (up to 8).</p>
               <p class="field-error" id="campaign-tags-error" hidden></p>
             </div>
             <div class="form-field">
               <label for="campaign-password">Password <span class="optional">(optional)</span></label>
               <div class="pill-form field-shell password-field">
-                <input class="pill-input" id="campaign-password" name="campaign-password" type="password" placeholder="Leave blank for a publically available campaign" maxlength="64" autocomplete="new-password">
+                <input class="pill-input" id="campaign-password" name="campaign-password" type="password" placeholder="Password" maxlength="64" autocomplete="new-password">
                 <button class="pill-button password-toggle" id="toggle-campaign-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
               </div>
             </div>

@@ -1,6 +1,8 @@
 import '@fontsource-variable/unbounded';
 import { socket } from './socket.js';
 import { init_create_campaign } from './create-campaign.js';
+import { init_joining_campaign } from './joining-campaign.js';
+import { init_campaign_page } from './campaign-page.js';
 import {
     setup,
     join_campaign_btn,
@@ -9,6 +11,7 @@ import {
     creating_campaign,
     msg_input,
     message_form,
+    hide_setup_screens,
     show_screen,
     append_message,
     show_activity,
@@ -30,8 +33,27 @@ function play() {
 
 document.body.addEventListener('click', play);
 
+const campaign_page = init_campaign_page({
+    on_close: () => {
+        show_screen(setup);
+        create_campaign_btn.focus();
+    },
+});
+
+const joining_campaign_page = init_joining_campaign({
+    on_back: () => {
+        show_screen(setup);
+        join_campaign_btn.focus();
+    },
+    on_joined: (campaign, role) => {
+        hide_setup_screens();
+        campaign_page.open(campaign, { role });
+    },
+});
+
 join_campaign_btn.addEventListener('click', () => {
     show_screen(joining_campaign);
+    joining_campaign_page.open();
 });
 
 const create_campaign = init_create_campaign({
@@ -39,8 +61,21 @@ const create_campaign = init_create_campaign({
         show_screen(setup);
         create_campaign_btn.focus();
     },
-    on_submit: (campaign) => {
-        socket.emit('create-campaign', campaign);
+    on_submit: (campaign) => new Promise((resolve) => {
+        if (!socket.connected) {
+            resolve({ ok: false, error: 'Not connected to the server.' });
+            return;
+        }
+
+        socket.timeout(8000).emit('create-campaign', campaign, (err, response) => {
+            resolve(err
+                ? { ok: false, error: 'The server did not respond. Please try again.' }
+                : response);
+        });
+    }),
+    on_created: (campaign) => {
+        hide_setup_screens();
+        campaign_page.open(campaign, { role: 'owner' });
     },
 });
 
